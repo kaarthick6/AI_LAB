@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Romania Graph</title>
+</head>
+<body>
+
+    <!-- Image at the top -->
+    <div style="text-align: center;">
+        <img src="/static/images/map.png" alt="Romania Map" style="max-width: 100%; height: auto;">
+    </div>
+
+    <h2>Romania Graph Operations</h2>
+
+    <form method="post" action="/process">
+        <label>Choose Operation:</label>
+        <select name="option" onchange="this.form.submit()">
+            <option disabled selected>Select</option>
+            <option value="bfs">1. BFS Traversal</option>
+            <option value="dfs">2. DFS Traversal</option>
+            <option value="dijkstra">3. Find Shortest Path</option>
+        </select>
+
+        <div>
+            <label>Root City (for BFS/DFS):</label>
+            <select name="rootCity">
+                <option th:each="city : ${cities}" th:value="${city}" th:text="${city}"></option>
+            </select>
+        </div>
+
+        <div>
+            <label>Source City (for shortest path):</label>
+            <select name="sourceCity">
+                <option th:each="city : ${cities}" th:value="${city}" th:text="${city}"></option>
+            </select>
+
+            <label>Destination City:</label>
+            <select name="destinationCity">
+                <option th:each="city : ${cities}" th:value="${city}" th:text="${city}"></option>
+            </select>
+        </div>
+
+        <button type="submit">Submit</button>
+    </form>
+
+</body>
+</html>

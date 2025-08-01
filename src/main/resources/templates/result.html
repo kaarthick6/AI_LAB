@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Result</title>
+</head>
+<body>
+<h2>Result</h2>
+<div th:if="${option == 'bfs' or option == 'dfs'}">
+    <p th:text="'Traversal: ' + ${result}"></p>
+</div>
+<div th:if="${option == 'dijkstra'}">
+    <p th:text="'Shortest Path: ' + ${path}"></p>
+    <p th:text="'Total Cost: ' + ${cost}"></p>
+</div>
+<a href="/">Try Again</a>
+</body>
+</html>
